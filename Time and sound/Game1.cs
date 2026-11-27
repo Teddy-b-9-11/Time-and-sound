@@ -1,0 +1,111 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+
+namespace Time_and_sound
+{
+    public class Game1 : Game
+    {
+        private GraphicsDeviceManager _graphics;
+        private SpriteBatch _spriteBatch;
+
+        SpriteFont bombFont;
+        Texture2D bombTexture;
+        Rectangle bombRect;
+
+        SoundEffect explosion;
+        SoundEffectInstance exposionInstance;
+
+        Rectangle window;
+        Rectangle restRect;
+
+        float seconds;
+        bool exploded;
+
+        MouseState mouseState;
+
+        public Game1()
+        {
+            _graphics = new GraphicsDeviceManager(this);
+            Content.RootDirectory = "Content";
+            IsMouseVisible = true;
+        }
+
+        protected override void Initialize()
+        {
+            // TODO: Add your initialization logic here
+            window = new Rectangle(0, 0, 800, 500);
+            _graphics.PreferredBackBufferWidth = window.Width;
+            _graphics.PreferredBackBufferHeight = window.Height;
+            _graphics.ApplyChanges();
+
+            bombRect = new Rectangle(50, 50, 700, 400);
+            restRect = new Rectangle(253, 132, 10, 17);
+
+            seconds = 0;
+            exploded = false;
+
+            base.Initialize();
+        }
+
+        protected override void LoadContent()
+        {
+            _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+            // TODO: use this.Content to load your game content here
+            bombTexture = Content.Load<Texture2D>("bomb");
+            bombFont = Content.Load<SpriteFont>("BombFont");
+            explosion = Content.Load<SoundEffect>("explosion");
+            exposionInstance = explosion.CreateInstance();
+        }
+
+        protected override void Update(GameTime gameTime)
+        {
+            mouseState = Mouse.GetState();
+
+            //this.Window.Title = mouseState.Position.ToString();
+
+            seconds += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            if(mouseState.LeftButton == ButtonState.Pressed && restRect.Contains(mouseState.Position))
+            {
+                seconds = 0;
+            }
+
+            if ( seconds >= 5 && !exploded)
+            {
+                seconds = 0;
+                exposionInstance.Play();
+                exploded = true;
+            }
+
+            if(exposionInstance.State == SoundState.Stopped && exploded)
+            {
+                Exit();
+            }
+
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+                Exit();
+
+            // TODO: Add your update logic here
+
+            base.Update(gameTime);
+        }
+
+        protected override void Draw(GameTime gameTime)
+        {
+            GraphicsDevice.Clear(Color.CornflowerBlue);
+
+            // TODO: Add your drawing code here
+            _spriteBatch.Begin();
+
+            _spriteBatch.Draw(bombTexture,bombRect, Color.White);
+            _spriteBatch.DrawString(bombFont, seconds.ToString("0:00"), new Vector2(270, 200), Color.Black);
+
+            _spriteBatch.End();
+
+            base.Draw(gameTime);
+        }
+    }
+}

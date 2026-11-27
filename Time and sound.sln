@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Time and sound", "Time and sound\Time and sound.csproj", "{AA06E6A4-272B-428D-A1EC-5E72FAC4EE12}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AA06E6A4-272B-428D-A1EC-5E72FAC4EE12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA06E6A4-272B-428D-A1EC-5E72FAC4EE12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA06E6A4-272B-428D-A1EC-5E72FAC4EE12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA06E6A4-272B-428D-A1EC-5E72FAC4EE12}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {22FECD7D-3FA4-46E7-8EF5-87B6A621E08D}
+	EndGlobalSection
+EndGlobal
