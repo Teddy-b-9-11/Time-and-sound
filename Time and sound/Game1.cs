@@ -11,8 +11,8 @@ namespace Time_and_sound
         private SpriteBatch _spriteBatch;
 
         SpriteFont bombFont;
-        Texture2D bombTexture;
-        Rectangle bombRect;
+        Texture2D bombTexture, pliersTexture;
+        Rectangle bombRect, pliersRect;
 
         SoundEffect explosion;
         SoundEffectInstance exposionInstance;
@@ -43,7 +43,9 @@ namespace Time_and_sound
             bombRect = new Rectangle(50, 50, 700, 400);
             restRect = new Rectangle(253, 132, 10, 17);
 
-            seconds = 0;
+            pliersRect = new Rectangle(580, 300, 700, 400 );
+
+            seconds = 10;
             exploded = false;
 
             base.Initialize();
@@ -58,6 +60,7 @@ namespace Time_and_sound
             bombFont = Content.Load<SpriteFont>("BombFont");
             explosion = Content.Load<SoundEffect>("explosion");
             exposionInstance = explosion.CreateInstance();
+            pliersTexture = Content.Load<Texture2D>("pliers");
         }
 
         protected override void Update(GameTime gameTime)
@@ -66,16 +69,16 @@ namespace Time_and_sound
 
             //this.Window.Title = mouseState.Position.ToString();
 
-            seconds += (float)gameTime.ElapsedGameTime.TotalSeconds;
+            seconds -= (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             if(mouseState.LeftButton == ButtonState.Pressed && restRect.Contains(mouseState.Position))
             {
-                seconds = 0;
+                seconds = 10;
             }
 
-            if ( seconds >= 5 && !exploded)
+            if ( seconds >= 0 && !exploded)
             {
-                seconds = 0;
+                seconds = 10;
                 exposionInstance.Play();
                 exploded = true;
             }
@@ -102,6 +105,7 @@ namespace Time_and_sound
 
             _spriteBatch.Draw(bombTexture,bombRect, Color.White);
             _spriteBatch.DrawString(bombFont, seconds.ToString("0:00"), new Vector2(270, 200), Color.Black);
+            _spriteBatch.Draw(pliersTexture, pliersRect, Color.White);
 
             _spriteBatch.End();
 
