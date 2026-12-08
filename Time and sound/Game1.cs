@@ -11,14 +11,14 @@ namespace Time_and_sound
         private SpriteBatch _spriteBatch;
 
         SpriteFont bombFont;
-        Texture2D bombTexture, pliersTexture;
+        Texture2D bombTexture, pliersTexture, explosionTexture;
         Rectangle bombRect, pliersRect;
 
         SoundEffect explosion;
         SoundEffectInstance exposionInstance;
 
         Rectangle window;
-        Rectangle restRect;
+        Rectangle restRect, explosionRect;
 
         float seconds;
         bool exploded;
@@ -44,6 +44,7 @@ namespace Time_and_sound
             restRect = new Rectangle(253, 132, 10, 17);
 
             pliersRect = new Rectangle(580, 300, 700, 400 );
+            explosionRect = new Rectangle(window.Width * 2, window.Height * 2, 700, 400);
 
             seconds = 10;
             exploded = false;
@@ -61,6 +62,7 @@ namespace Time_and_sound
             explosion = Content.Load<SoundEffect>("explosion");
             exposionInstance = explosion.CreateInstance();
             pliersTexture = Content.Load<Texture2D>("pliers");
+            explosionTexture = Content.Load<Texture2D>("explosiontext");
         }
 
         protected override void Update(GameTime gameTime)
@@ -76,11 +78,24 @@ namespace Time_and_sound
                 seconds = 10;
             }
 
-            if ( seconds >= 0 && !exploded)
+            if (mouseState.LeftButton == ButtonState.Pressed && pliersRect.Contains(mouseState.Position))
+            {
+               
+                    pliersRect.X = mouseState.Position.X;
+                    pliersRect.Y = mouseState.Position.Y;
+                
+            }
+
+            if ( seconds <= 0 && !exploded)
             {
                 seconds = 10;
                 exposionInstance.Play();
                 exploded = true;
+            }
+
+            if(exploded == true)
+            {
+                explosionRect = new Rectangle(50, 50, 700, 400);
             }
 
             if(exposionInstance.State == SoundState.Stopped && exploded)
@@ -106,6 +121,7 @@ namespace Time_and_sound
             _spriteBatch.Draw(bombTexture,bombRect, Color.White);
             _spriteBatch.DrawString(bombFont, seconds.ToString("0:00"), new Vector2(270, 200), Color.Black);
             _spriteBatch.Draw(pliersTexture, pliersRect, Color.White);
+            _spriteBatch.Draw(explosionTexture, explosionRect, Color.White);
 
             _spriteBatch.End();
 
