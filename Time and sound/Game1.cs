@@ -12,7 +12,7 @@ namespace Time_and_sound
 
         SpriteFont bombFont;
         Texture2D bombTexture, pliersTexture, explosionTexture;
-        Rectangle bombRect, pliersRect;
+        Rectangle bombRect, pliersRect, usePliersRect;
 
         SoundEffect explosion;
         SoundEffectInstance exposionInstance;
@@ -43,8 +43,10 @@ namespace Time_and_sound
             bombRect = new Rectangle(50, 50, 700, 400);
             restRect = new Rectangle(253, 132, 10, 17);
 
-            pliersRect = new Rectangle(580, 300, 700, 400 );
+            pliersRect = new Rectangle(0, 0, 70, 100 );
             explosionRect = new Rectangle(window.Width * 2, window.Height * 2, 700, 400);
+
+            usePliersRect = new Rectangle(600, 175, 80, 7);
 
             seconds = 10;
             exploded = false;
@@ -68,22 +70,20 @@ namespace Time_and_sound
         protected override void Update(GameTime gameTime)
         {
             mouseState = Mouse.GetState();
+            pliersRect.Location = mouseState.Position;
 
             //this.Window.Title = mouseState.Position.ToString();
+
+            if(mouseState.LeftButton == ButtonState.Pressed && usePliersRect.Contains(mouseState.Position))
+            {
+                
+            }
 
             seconds -= (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             if(mouseState.LeftButton == ButtonState.Pressed && restRect.Contains(mouseState.Position))
             {
                 seconds = 10;
-            }
-
-            if (mouseState.LeftButton == ButtonState.Pressed && pliersRect.Contains(mouseState.Position))
-            {
-               
-                    pliersRect.X = mouseState.Position.X;
-                    pliersRect.Y = mouseState.Position.Y;
-                
             }
 
             if ( seconds <= 0 && !exploded)
